@@ -116,6 +116,7 @@ mod linux {
                             ..Default::default()
                         }
                         .into(),
+                        #[cfg(feature = "self-update")]
                         CheckmarkItem {
                             label: "Auto Update".to_string(),
                             checked: self.shared.auto_update.load(Ordering::Relaxed),
@@ -295,6 +296,7 @@ mod linux {
                 }
                 .into(),
                 ksni::MenuItem::Separator,
+                #[cfg(feature = "self-update")]
                 StandardItem {
                     label: "Check for Updates".to_string(),
                     activate: Box::new(|tray: &mut Self| {
@@ -404,6 +406,7 @@ mod windows {
             shared.exit_when_game_closes.load(Ordering::Relaxed),
             None,
         );
+        #[cfg(feature = "self-update")]
         let auto_update_item = CheckMenuItem::new(
             "Auto Update",
             true,
@@ -477,6 +480,7 @@ mod windows {
         let open_config_item = MenuItem::new("Open Config File", true, None);
         let open_log_item = MenuItem::new("Open Log File", true, None);
         let restore_defaults_item = MenuItem::new("Restore Defaults…", true, None);
+        #[cfg(feature = "self-update")]
         let check_updates_item = MenuItem::new("Check for Updates", true, None);
         let latest_changes_item = MenuItem::new("Latest Changes", true, None);
         let source_code_item = MenuItem::new("Source Code", true, None);
@@ -487,6 +491,7 @@ mod windows {
             .append_items(&[
                 &launch_item,
                 &exit_item,
+                #[cfg(feature = "self-update")]
                 &auto_update_item,
                 &PredefinedMenuItem::separator(),
                 &hero_item,
@@ -503,6 +508,7 @@ mod windows {
 
         let launch_id = launch_item.id().clone();
         let exit_id = exit_item.id().clone();
+        #[cfg(feature = "self-update")]
         let auto_update_id = auto_update_item.id().clone();
         let hero_id = hero_item.id().clone();
         let match_timer_id = match_timer_item.id().clone();
@@ -515,6 +521,7 @@ mod windows {
         let open_config_id = open_config_item.id().clone();
         let open_log_id = open_log_item.id().clone();
         let restore_defaults_id = restore_defaults_item.id().clone();
+        #[cfg(feature = "self-update")]
         let check_updates_id = check_updates_item.id().clone();
         let latest_changes_id = latest_changes_item.id().clone();
         let source_code_id = source_code_item.id().clone();
@@ -523,6 +530,7 @@ mod windows {
         let menu = Menu::new();
         menu.append(&settings_menu).unwrap();
         menu.append(&PredefinedMenuItem::separator()).unwrap();
+        #[cfg(feature = "self-update")]
         menu.append(&check_updates_item).unwrap();
         menu.append(&latest_changes_item).unwrap();
         menu.append(&source_code_item).unwrap();
@@ -548,6 +556,20 @@ mod windows {
                     DispatchMessageW(&msg);
                 }
                 while let Ok(event) = MenuEvent::receiver().try_recv() {
+                    #[cfg(feature = "self-update")]
+                    {
+                        if event.id == check_updates_id {
+                            let shared = Arc::clone(&shared);
+                            std::thread::spawn(move || crate::updater::check_from_tray(shared));
+                            continue;
+                        }
+                        if event.id == auto_update_id {
+                            let new_val = !shared.auto_update.fetch_xor(true, Ordering::Relaxed);
+                            auto_update_item.set_checked(new_val);
+                            crate::config::set_config_bool("general", "auto_update", new_val);
+                            continue;
+                        }
+                    }
                     if event.id == open_config_id {
                         let path = crate::config::config_path();
                         if let Some(p) = path.to_str() {
@@ -569,6 +591,7 @@ mod windows {
                             let style = HeroPortraitStyle::from_u8(shared.hero_portrait_style.load(Ordering::Relaxed));
                             launch_item.set_checked(shared.launch_game_on_start.load(Ordering::Relaxed));
                             exit_item.set_checked(shared.exit_when_game_closes.load(Ordering::Relaxed));
+                            #[cfg(feature = "self-update")]
                             auto_update_item.set_checked(shared.auto_update.load(Ordering::Relaxed));
                             hero_item.set_checked(shared.show_hero_image.load(Ordering::Relaxed));
                             match_timer_item.set_checked(shared.show_match_timer.load(Ordering::Relaxed));
@@ -579,9 +602,6 @@ mod windows {
                             portrait_icon_item.set_checked(style == HeroPortraitStyle::Icon);
                             portrait_fullbody_item.set_checked(style == HeroPortraitStyle::FullBody);
                         }
-                    } else if event.id == check_updates_id {
-                        let shared = Arc::clone(&shared);
-                        std::thread::spawn(move || crate::updater::check_from_tray(shared));
                     } else if event.id == latest_changes_id {
                         let _ = std::process::Command::new("cmd")
                             .args(["/c", "start", "", "https://github.com/HeyTariq/deadlock-rpc/releases/latest"])
@@ -600,10 +620,6 @@ mod windows {
                         let new_val = !shared.exit_when_game_closes.fetch_xor(true, Ordering::Relaxed);
                         exit_item.set_checked(new_val);
                         crate::config::set_config_bool("general", "exit_when_game_closes", new_val);
-                    } else if event.id == auto_update_id {
-                        let new_val = !shared.auto_update.fetch_xor(true, Ordering::Relaxed);
-                        auto_update_item.set_checked(new_val);
-                        crate::config::set_config_bool("general", "auto_update", new_val);
                     } else if event.id == hero_id {
                         let new_val = !shared.show_hero_image.fetch_xor(true, Ordering::Relaxed);
                         hero_item.set_checked(new_val);

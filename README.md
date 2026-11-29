@@ -194,6 +194,8 @@ cargo build --release
 ./target/release/deadlock-rpc
 ```
 
+To build without the self-updater, use `cargo build --release --no-default-features`. That build never checks GitHub for updates, the tray has no update items, and `auto_update` is ignored.
+
 ## Disclaimer
 
 Not affiliated with, endorsed by, or connected to Valve Corporation. **Deadlock**, all hero names, images, and related assets are the property of **Valve Corporation**. Hero images displayed in Discord are sourced from the community-maintained [Deadlock API](https://deadlock-api.com) and remain the property of Valve. This project does not distribute or claim ownership of any Valve assets.
