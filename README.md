@@ -193,6 +193,7 @@ cd deadlock-rpc
 cargo build --release
 ./target/release/deadlock-rpc
 ```
+To build without the self-updater, use `cargo build --release --no-default-features`. That build never checks GitHub for updates, the tray has no update items, and `auto_update` is ignored.
 
 ## Credits
 

@@ -10,6 +10,7 @@ mod notify;
 mod process_watcher;
 mod steam;
 mod tray;
+#[cfg(feature = "self-update")]
 mod updater;
 
 use discord_rich_presence::{activity, DiscordIpc, DiscordIpcClient};
@@ -324,7 +325,7 @@ fn main() {
     let shared = Arc::new(config::SharedBools::from_config(&cfg));
 
     // Debug-only: --simulate-update fakes the full update flow then re-execs.
-    #[cfg(debug_assertions)]
+    #[cfg(all(debug_assertions, feature = "self-update"))]
     if has_flag("--simulate-update") {
         updater::simulate_update(cfg.general.auto_update);
     }
@@ -332,6 +333,7 @@ fn main() {
     // Check for updates before acquiring the instance lock.
     // If an update is applied: on Linux exec() replaces this process in-place;
     // on Windows we exit before the port is ever bound — so no lock conflicts.
+    #[cfg(feature = "self-update")]
     updater::check_on_startup(cfg.general.auto_update);
 
     let instance_lock = try_acquire_single_instance_lock();
