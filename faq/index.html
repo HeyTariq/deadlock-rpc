@@ -20,8 +20,11 @@
   <meta name="twitter:description" content="Common questions about Deadlock Rich Presence: VAC safety, Linux support, hero portraits, customization, and more.">
   <meta name="twitter:image" content="https://heytariq.github.io/deadlock-rpc/assets/icon.png">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../assets/site.js"></script>
 
   <script type="application/ld+json">
   {
@@ -128,223 +131,162 @@
   }
   </script>
 </head>
-<body class="faq-page">
-  <nav aria-label="Site navigation">
-    <div class="nav-inner">
-      <a href="../" class="nav-brand">
-        <img src="../assets/icon.png" alt="Deadlock RPC" width="28" height="28">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Site">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="" width="28" height="28">
         Deadlock RPC
       </a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="../">Home</a></li>
-          <li><a href="../demo/">Demo</a></li>
-          <li><a href="../download/">Download</a></li>
-          <li><a href="../faq/" class="active">FAQ</a></li>
-          <li><a href="../setup-guide/">Setup Guide</a></li>
-        </ul>
-        <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-github" aria-label="View on GitHub">
-          <i class="bi bi-github" aria-hidden="true"></i>
-          <span class="nav-github-label">GitHub</span>
-        </a>
-        <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-mobile-menu">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
+      <ul class="nav-links"><li><a href="../demo/">Demo</a></li><li><a href="../download/">Download</a></li><li><a href="../setup-guide/">Setup guide</a></li><li><a href="../faq/" aria-current="page">FAQ</a></li></ul>
+      <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-icon" aria-label="Deadlock RPC on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="label">GitHub</span></a>
+      <button type="button" class="nav-icon nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../demo/">Demo</a>
+        <a href="../download/">Download</a>
+        <a href="../setup-guide/">Setup guide</a>
+        <a href="../faq/" aria-current="page">FAQ</a>
       </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Deadlock Discord Rich Presence FAQ</h1>
+      <p class="lede">Safety, Linux support, hero portraits and customizing your status.</p>
     </div>
-    <div class="nav-mobile-menu" id="nav-mobile-menu">
-      <a href="../">Home</a>
-      <a href="../demo/">Demo</a>
-      <a href="../download/">Download</a>
-      <a href="../faq/" class="active">FAQ</a>
-      <a href="../setup-guide/">Setup Guide</a>
-    </div>
-  </nav>
 
-  <main>
-    <div class="container">
-      <div class="page-hero">
-        <h1>Deadlock Discord Rich Presence FAQ</h1>
-        <p>Common questions about Deadlock Discord Rich Presence: safety, Linux support, hero portraits, and customization.</p>
-      </div>
-
-      <section>
-        <div class="faq-list">
-
-          <div class="faq-item">
-            <h3>What is Deadlock Rich Presence?</h3>
-            <p>
-              Deadlock Rich Presence (Deadlock RPC) is a free, open-source app that displays your current
-              Deadlock hero, match state, and game mode on your Discord profile in real time.
-              It monitors Deadlock's internal log file and pushes updates to Discord via its IPC protocol.
-              No game modifications, no memory reads.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Is Deadlock RPC safe? Will I get VAC banned?</h3>
-            <p>
-              Yes, it is safe. Deadlock RPC only reads the game's log file. It never reads game memory,
-              injects code, hooks processes, or modifies any game files. Valve's VAC system targets
-              memory manipulation and code injection, not log file readers. The full source code is
-              on <a href="https://github.com/HeyTariq/deadlock-rpc">GitHub</a> for anyone to inspect.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Does Deadlock have Discord rich presence?</h3>
-            <p>
-              Not built in. Discord can show that you're playing Deadlock, but the game doesn't send
-              your hero, game mode, or match state. Deadlock RPC adds those details to your Discord status.
-              If Discord doesn't show Deadlock at all, see
-              <a href="../not-showing-on-discord/">Deadlock not showing on Discord</a>.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How do I connect Deadlock to Discord?</h3>
-            <p>
-              Download the app from the <a href="../download/">Download page</a>, extract the zip,
-              and run the executable with the Discord desktop app open. Deadlock RPC starts Deadlock
-              and begins showing your hero, game phase, and match mode on Discord as you play.
-              No extra configuration is needed. You can also set it up so pressing Play in Steam
-              starts it; see <a href="../setup-guide/#launching">ways to launch</a>.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>What is -condebug and why does Deadlock RPC use it?</h3>
-            <p>
-              <code>-condebug</code> is a built-in Valve launch option that makes Deadlock write its console
-              output to <code>game/citadel/console.log</code>. Deadlock RPC reads that file to detect your hero
-              and match state, and adds the option for you when it launches the game.
-              <a href="../condebug/">More about -condebug</a>.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Does Deadlock Rich Presence work on Linux?</h3>
-            <p>
-              Yes. Pre-built Linux x86_64 binaries ship on every release alongside the Windows builds.
-              Both platforms are actively supported and tested. See the <a href="../download/">Download page</a>
-              for Linux-specific install steps.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How do I customize my Deadlock Discord presence?</h3>
-            <p>
-              Edit <code>config.toml</code> in the same folder as the executable. You can change the
-              presence text for each game phase (menu, hideout, queuing, in match, post match), switch
-              hero portrait art styles, show or hide the hero portrait, and enable the Statlocker.gg
-              button. Any key you omit falls back to the default. Changes take effect on the next launch.
-            </p>
-            <p>You can try all of these in the <a href="../demo/">interactive demo</a>, or see the <a href="../setup-guide/#configuration">configuration section</a> of the setup guide for examples.</p>
-          </div>
-
-          <div class="faq-item">
-            <h3>What hero portrait styles are available?</h3>
-            <p>
-              Three art styles are supported, set via <code>hero_portrait_style</code> in <code>config.toml</code>:
-            </p>
+    <div class="wrap page-body">
+      <dl class="qa">
+        <div>
+          <dt>What is Deadlock Rich Presence?</dt>
+          <dd>
+            <p>A free, open-source app that shows your current Deadlock hero, match state and game mode on
+            your Discord profile in real time. It watches Deadlock’s console log and sends updates to the
+            Discord app over its local connection. No game modifications, no memory reads.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Is Deadlock RPC safe? Will I get VAC banned?</dt>
+          <dd>
+            <p>Yes, it’s safe. It only reads the game’s log file. It never reads game memory, injects code,
+            hooks processes or changes game files. VAC targets memory manipulation and code injection, not
+            programs that read a log. The full source is on <a href="https://github.com/HeyTariq/deadlock-rpc">GitHub</a>
+            for anyone to check.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Does Deadlock have Discord rich presence?</dt>
+          <dd>
+            <p>Not built in. Discord can show that you’re playing Deadlock, but the game doesn’t send your hero,
+            game mode or match state. Deadlock RPC adds those. If Discord doesn’t show Deadlock at all, see
+            <a href="../not-showing-on-discord/">Deadlock not showing on Discord</a>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>How do I connect Deadlock to Discord?</dt>
+          <dd>
+            <p>Get the app from the <a href="../download/">download page</a>, extract the zip and run it with the
+            Discord desktop app open. It starts Deadlock and shows your hero, game phase and match mode as you
+            play. Nothing else to configure. You can also make Steam’s Play button start it; see
+            <a href="../setup-guide/#launching">ways to launch</a>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>What is -condebug and why does Deadlock RPC use it?</dt>
+          <dd>
+            <p><code>-condebug</code> is a built-in Valve launch option that makes Deadlock write its console output
+            to <code class="path">game/citadel/console.log</code>. Deadlock RPC reads that file to detect your hero and match
+            state, and adds the option for you when it starts the game.
+            <a href="../condebug/">More about -condebug</a>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Does Deadlock Rich Presence work on Linux?</dt>
+          <dd>
+            <p>Yes. Every release ships a Linux x86_64 build alongside the Windows one, and both are tested.
+            The <a href="../download/">download page</a> has the Linux steps.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>How do I customize my Deadlock Discord presence?</dt>
+          <dd>
+            <p>Edit <code>config.toml</code> in the same folder as the app. You can change the text for each game
+            phase (menu, hideout, queue, in match, post match), switch the hero portrait style, hide the portrait,
+            and turn on the Statlocker.gg button. Any key you leave out uses its default. Changes apply on the
+            next launch.</p>
+            <p>Try all of this in the <a href="../demo/">interactive demo</a>, or see the
+            <a href="../setup-guide/#configuration">configuration section</a> of the setup guide.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>What hero portrait styles are available?</dt>
+          <dd>
+            <p>Set <code>hero_portrait_style</code> in <code>config.toml</code> to one of:</p>
             <ul>
-              <li><strong style="color: var(--text);">normal</strong>: the standard hero card image</li>
-              <li><strong style="color: var(--text);">gloat</strong>: a celebration crop of the hero artwork</li>
-              <li><strong style="color: var(--text);">critical</strong>: a combat-focused crop of the hero artwork</li>
+              <li><strong>normal</strong>: the standard hero card image</li>
+              <li><strong>gloat</strong>: a celebration crop of the hero art</li>
+              <li><strong>critical</strong>: a combat crop of the hero art</li>
             </ul>
-          </div>
-
-          <div class="faq-item">
-            <h3>What is the Statlocker.gg integration?</h3>
-            <p>
-              When <code>show_statlocker_button = true</code> is set in <code>config.toml</code>,
-              Deadlock RPC adds a clickable "View on Statlocker" button to your Discord presence card.
-              Other Discord users can click it to see your Deadlock match history on
-              <a href="https://statlocker.gg">statlocker.gg</a>. Discord hides the button from your
-              own view. Only others see it.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Why does Windows SmartScreen warn me about Deadlock RPC?</h3>
-            <p>
-              SmartScreen shows a "Windows protected your PC" dialog for unsigned executables,
-              software without a paid code-signing certificate. This is a generic Microsoft policy,
-              not a malware detection. Click <strong>More info, then Run anyway</strong> to proceed.
-              If you prefer, you can <a href="https://github.com/HeyTariq/deadlock-rpc">build from source</a>
-              to verify the binary yourself.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How do I launch Deadlock automatically with Deadlock RPC?</h3>
-            <p>
-              By default, Deadlock RPC launches Deadlock for you when you run it. The
-              <code>launch_game_on_start</code> setting in <code>config.toml</code> controls this
-              and is enabled by default. Just use the Deadlock RPC executable or its shortcut instead of
-              launching Deadlock directly. Deadlock RPC also exits itself when you close the game
-              (<code>exit_when_game_closes = true</code> by default).
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How do I update to a new version of Deadlock RPC?</h3>
-            <p>
-              On launch, Deadlock RPC checks for updates and prompts you to apply one if available.
-              You can also download any release directly from the
-              <a href="https://github.com/HeyTariq/deadlock-rpc/releases">GitHub Releases page</a>,
-              extract it, and replace the old executable. Your <code>config.toml</code> is preserved
-              and automatically migrated if any settings changed in the new release.
-            </p>
-          </div>
-
+          </dd>
         </div>
-      </section>
-
-      <section class="cta-section">
-        <h2>Ready to get started?</h2>
-        <p>Download Deadlock Rich Presence and show your hero on Discord.</p>
-        <div class="btn-group">
-          <a href="../download/" class="btn btn-primary">Download Deadlock RPC</a>
-          <a href="../setup-guide/" class="btn btn-secondary">Setup Guide</a>
+        <div>
+          <dt>What is the Statlocker.gg integration?</dt>
+          <dd>
+            <p>With <code>show_statlocker_button = true</code> in <code>config.toml</code>, your Discord card gets a
+            “View on Statlocker” button. Other people can click it to see your Deadlock match history on
+            <a href="https://statlocker.gg">statlocker.gg</a>. Discord hides the button from you; only others see it.</p>
+          </dd>
         </div>
-      </section>
+        <div>
+          <dt>Why does Windows SmartScreen warn me about Deadlock RPC?</dt>
+          <dd>
+            <p>SmartScreen shows “Windows protected your PC” for apps without a paid code-signing certificate.
+            It’s a general Microsoft policy, not a malware detection. Click <strong>More info</strong>, then
+            <strong>Run anyway</strong>. You can also <a href="https://github.com/HeyTariq/deadlock-rpc">build from source</a>
+            to check the app yourself.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>How do I launch Deadlock automatically with Deadlock RPC?</dt>
+          <dd>
+            <p>It already does. Deadlock RPC starts Deadlock when you run it, controlled by
+            <code>launch_game_on_start</code> (on by default). Use the app or its shortcut instead of starting
+            Deadlock directly. It also exits when you close the game (<code>exit_when_game_closes = true</code>
+            by default).</p>
+          </dd>
+        </div>
+        <div>
+          <dt>How do I update to a new version of Deadlock RPC?</dt>
+          <dd>
+            <p>The app checks for updates when it starts and asks before installing one. You can also download any
+            release from <a href="https://github.com/HeyTariq/deadlock-rpc/releases">GitHub Releases</a> and replace
+            the old file. Your <code>config.toml</code> is kept and migrated if any settings changed.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="next">Didn’t find your answer? <a href="https://github.com/HeyTariq/deadlock-rpc/issues">Open an issue on GitHub</a>.</p>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>Deadlock RPC, open source, <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 License</a></span>
-      <span class="footer-links">
-        <a href="https://github.com/HeyTariq/deadlock-rpc">GitHub</a>
-        <a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a>
-        <a href="../download/">Download</a>
-        <a href="../demo/">Demo</a>
-        <a href="../setup-guide/">Setup Guide</a>
-        <a href="../condebug/">-condebug</a>
-        <a href="../not-showing-on-discord/">Troubleshooting</a>
-      </span>
-    </div>
-    <div class="footer-inner footer-disclaimer">
-      Not affiliated with Valve Corporation. Deadlock and all hero assets are property of Valve Corporation.
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="../demo/">Demo</a></li>
+        <li><a href="../download/">Download</a></li>
+        <li><a href="../setup-guide/">Setup guide</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="../condebug/">What is -condebug</a></li>
+        <li><a href="../not-showing-on-discord/">Not showing on Discord</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc">Source code</a></li>
+      </ul>
+      <p>Deadlock RPC is free software under the <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 license</a>. Not affiliated with Valve Corporation. Deadlock and all hero art belong to Valve.</p>
     </div>
   </footer>
-  <script>
-  (function () {
-    var btn = document.querySelector('.nav-hamburger');
-    var menu = document.getElementById('nav-mobile-menu');
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }());
-  </script>
+
+
 </body>
 </html>

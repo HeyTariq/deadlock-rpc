@@ -20,8 +20,11 @@
   <meta name="twitter:description" content="Deadlock not showing up in your Discord status? Check these settings and get your hero and match showing with rich presence.">
   <meta name="twitter:image" content="https://heytariq.github.io/deadlock-rpc/assets/icon.png">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../assets/site.js"></script>
 
   <script type="application/ld+json">
   {
@@ -64,201 +67,116 @@
   }
   </script>
 </head>
-<body class="faq-page">
-  <nav aria-label="Site navigation">
-    <div class="nav-inner">
-      <a href="../" class="nav-brand">
-        <img src="../assets/icon.png" alt="Deadlock RPC" width="28" height="28">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Site">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="" width="28" height="28">
         Deadlock RPC
       </a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="../">Home</a></li>
-          <li><a href="../demo/">Demo</a></li>
-          <li><a href="../download/">Download</a></li>
-          <li><a href="../faq/">FAQ</a></li>
-          <li><a href="../setup-guide/">Setup Guide</a></li>
-        </ul>
-        <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-github" aria-label="View on GitHub">
-          <i class="bi bi-github" aria-hidden="true"></i>
-          <span class="nav-github-label">GitHub</span>
-        </a>
-        <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-mobile-menu">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
+      <ul class="nav-links"><li><a href="../demo/">Demo</a></li><li><a href="../download/">Download</a></li><li><a href="../setup-guide/">Setup guide</a></li><li><a href="../faq/">FAQ</a></li></ul>
+      <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-icon" aria-label="Deadlock RPC on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="label">GitHub</span></a>
+      <button type="button" class="nav-icon nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../demo/">Demo</a>
+        <a href="../download/">Download</a>
+        <a href="../setup-guide/">Setup guide</a>
+        <a href="../faq/">FAQ</a>
       </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Deadlock not showing on Discord?</h1>
+      <p class="lede">Work through these checks to get “Playing Deadlock” back in your Discord status, then add your hero and match details with rich presence.</p>
     </div>
-    <div class="nav-mobile-menu" id="nav-mobile-menu">
-      <a href="../">Home</a>
-      <a href="../demo/">Demo</a>
-      <a href="../download/">Download</a>
-      <a href="../faq/">FAQ</a>
-      <a href="../setup-guide/">Setup Guide</a>
-    </div>
-  </nav>
 
-  <main>
-    <div class="container">
-      <div class="page-hero">
-        <h1>Deadlock not showing on Discord?</h1>
-        <p>Work through these checks to get "Playing Deadlock" back in your Discord status, then add your hero and match details with rich presence.</p>
-      </div>
+    <div class="wrap page-body">
+      <div class="prose">
+        <h2>If Discord doesn’t show Deadlock at all</h2>
+        <p>Try these in order. Most people are fixed by the first two.</p>
+        <ol class="steps">
+          <li>
+            <h3>Turn on activity sharing</h3>
+            <p>In the Discord desktop app, open <strong>User Settings</strong>, then <strong>Activity Privacy</strong>,
+            and turn on sharing your detected activities. If it’s off, nobody sees what you’re playing, including rich presence.</p>
+          </li>
+          <li>
+            <h3>Check your status isn’t Invisible</h3>
+            <p>Discord hides your activity while you’re Invisible. Switch to Online, Idle or Do Not Disturb.</p>
+          </li>
+          <li>
+            <h3>Use the desktop app, not the browser</h3>
+            <p>Discord in a browser can’t see which games are running on your PC, and apps can’t send it rich presence.</p>
+          </li>
+          <li>
+            <h3>Add Deadlock as a registered game</h3>
+            <p>With Deadlock running, open <strong>User Settings</strong>, then <strong>Registered Games</strong>. If Deadlock
+            isn’t listed as the current game, click <strong>Add it!</strong> and pick Deadlock. Discord remembers it from then on.</p>
+          </li>
+          <li>
+            <h3>Check your settings for individual servers</h3>
+            <p>Discord can hide your activity in specific servers. Right-click the server icon, open
+            <strong>Privacy Settings</strong>, and make sure activity status is on there.</p>
+          </li>
+          <li>
+            <h3>Don’t run Discord or the game as administrator</h3>
+            <p>On Windows, if one of them runs as administrator and the other doesn’t, Discord can miss the game. Run both normally.</p>
+          </li>
+        </ol>
 
-      <section>
-        <h2>If Discord doesn't show Deadlock at all</h2>
-        <div class="faq-list">
-
-          <div class="faq-item">
-            <h3>1. Turn on activity sharing</h3>
-            <p>
-              In the Discord desktop app, open <strong>User Settings</strong>, then <strong>Activity Privacy</strong>,
-              and turn on the option to share your detected activities with others. If it's off, nobody
-              sees what you're playing, including rich presence.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>2. Check your status isn't Invisible</h3>
-            <p>Discord hides your activity while your status is set to Invisible. Switch to Online, Idle, or Do Not Disturb.</p>
-          </div>
-
-          <div class="faq-item">
-            <h3>3. Use the desktop app, not the browser</h3>
-            <p>
-              Discord in a web browser can't see which games are running on your PC, and apps can't send
-              it rich presence. Install and run the Discord desktop app.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>4. Add Deadlock as a registered game</h3>
-            <p>
-              With Deadlock running, open <strong>User Settings</strong>, then <strong>Registered Games</strong>.
-              If Deadlock isn't listed as the current game, click <strong>Add it!</strong> and pick Deadlock
-              from the list. Discord remembers it from then on.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>5. Check your settings for individual servers</h3>
-            <p>
-              Discord also lets you hide your activity in specific servers. Right-click the server icon,
-              open <strong>Privacy Settings</strong>, and make sure activity status is on for that server.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>6. Don't run Discord or the game as administrator</h3>
-            <p>
-              On Windows, if one of Discord or Deadlock runs as administrator and the other doesn't, Discord
-              can fail to detect the game. Run both normally.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <section>
         <h2>Does Deadlock have Discord rich presence?</h2>
-        <p>
-          Not built in. Even when everything above is set up, Discord only shows "Playing Deadlock" and how
-          long you've been playing. The game doesn't tell Discord which hero you're on, what mode you're in,
-          or whether you're in a match.
-        </p>
-        <p>
-          <a href="../">Deadlock Rich Presence</a> is a free, open-source app that adds those details. It reads
-          the game's console log and updates your Discord profile with your hero portrait, game mode, and match
-          state as you play. It never touches game memory or files, so it's VAC safe.
-          You can <a href="../demo/">try the interactive demo</a> to see what it looks like.
-        </p>
-      </section>
+        <p>Not built in. Even with everything above set up, Discord only shows “Playing Deadlock” and how long
+        you’ve been playing. The game doesn’t tell Discord which hero you’re on, what mode you’re in or whether
+        you’re in a match.</p>
+        <p><a href="../">Deadlock Rich Presence</a> is a free, open-source app that adds those details. It reads the
+        game’s console log and updates your Discord profile with your hero portrait, game mode and match state as
+        you play. It never touches game memory or files, so it’s VAC safe.
+        <a href="../demo/">Try the interactive demo</a> to see it.</p>
 
-      <section>
         <h2>If Deadlock Rich Presence is running but not working</h2>
-        <div class="faq-list">
-
-          <div class="faq-item">
-            <h3>My status shows nothing from Deadlock RPC</h3>
-            <p>
-              Make sure the Discord desktop app is open before you start Deadlock RPC, and that activity
-              sharing is on (step 1 above). Then restart Deadlock RPC.
-            </p>
+        <dl class="qa">
+          <div>
+            <dt>My status shows nothing from Deadlock RPC</dt>
+            <dd><p>Open the Discord desktop app before you start Deadlock RPC, and check activity sharing is on (step 1 above). Then restart Deadlock RPC.</p></dd>
           </div>
-
-          <div class="faq-item">
-            <h3>My hero, mode, or match state isn't updating</h3>
-            <p>
-              The game was most likely started without the <code>-condebug</code> launch option, so it isn't
-              writing the log the app reads. Launch Deadlock through Deadlock RPC, which adds it for you, or
-              add it to Deadlock's launch options in Steam yourself.
-              <a href="../condebug/">What -condebug is and how to add it</a>.
-            </p>
+          <div>
+            <dt>My hero, mode or match state isn’t updating</dt>
+            <dd><p>The game was most likely started without <code>-condebug</code>, so it isn’t writing the log the app reads.
+            Start Deadlock through Deadlock RPC, which adds it for you, or add it to Deadlock’s launch options in Steam.
+            <a href="../condebug/">What -condebug is and how to add it</a>.</p></dd>
           </div>
-
-          <div class="faq-item">
-            <h3>Deadlock RPC can't find the game</h3>
-            <p>
-              The app finds Deadlock through your Steam library folders. If it can't, set
-              <code>game_folder</code> in <code>config.toml</code> to your Deadlock install folder
-              (the one that contains <code>game</code>). In Steam, right-click Deadlock and choose
-              <strong>Manage, then Browse local files</strong> to find it.
-            </p>
+          <div>
+            <dt>Deadlock RPC can’t find the game</dt>
+            <dd><p>The app looks in your Steam library folders. If that fails, set <code>game_folder</code> in
+            <code>config.toml</code> to your Deadlock install folder (the one that contains <code>game</code>). In Steam,
+            right-click Deadlock and choose <strong>Manage</strong>, then <strong>Browse local files</strong> to find it.</p></dd>
           </div>
+        </dl>
+      </div>
 
-          <div class="faq-item">
-            <h3>Still stuck?</h3>
-            <p>
-              Check the <code>logs/</code> folder next to the app for errors, then
-              <a href="https://github.com/HeyTariq/deadlock-rpc/issues">open a GitHub issue</a> with the log attached.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="cta-section">
-        <h2>Show your hero on Discord</h2>
-        <p>Free, open source, and works on Windows and Linux.</p>
-        <div class="btn-group">
-          <a href="../download/" class="btn btn-primary">Download Deadlock RPC</a>
-          <a href="../setup-guide/" class="btn btn-secondary">Setup Guide</a>
-        </div>
-      </section>
+      <p class="next">Still stuck? Check the <code>logs/</code> folder next to the app for errors, then <a href="https://github.com/HeyTariq/deadlock-rpc/issues">open a GitHub issue</a> with the log attached.</p>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>Deadlock RPC, open source, <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 License</a></span>
-      <span class="footer-links">
-        <a href="https://github.com/HeyTariq/deadlock-rpc">GitHub</a>
-        <a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a>
-        <a href="../download/">Download</a>
-        <a href="../faq/">FAQ</a>
-        <a href="../setup-guide/">Setup Guide</a>
-        <a href="../condebug/">-condebug</a>
-      </span>
-    </div>
-    <div class="footer-inner footer-disclaimer">
-      Not affiliated with Valve Corporation. Deadlock and all hero assets are property of Valve Corporation.
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="../demo/">Demo</a></li>
+        <li><a href="../download/">Download</a></li>
+        <li><a href="../setup-guide/">Setup guide</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="../condebug/">What is -condebug</a></li>
+        <li><a href="../not-showing-on-discord/">Not showing on Discord</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc">Source code</a></li>
+      </ul>
+      <p>Deadlock RPC is free software under the <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 license</a>. Not affiliated with Valve Corporation. Deadlock and all hero art belong to Valve.</p>
     </div>
   </footer>
-  <script>
-  (function () {
-    var btn = document.querySelector('.nav-hamburger');
-    var menu = document.getElementById('nav-mobile-menu');
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }());
-  </script>
+
+
 </body>
 </html>
