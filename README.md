@@ -194,6 +194,10 @@ cargo build --release
 ./target/release/deadlock-rpc
 ```
 
+## Credits
+
+This project began as a Rust port of [Deadlock-Rich-Presence](https://github.com/Jelloge/Deadlock-Rich-Presence) by [Jelloge](https://github.com/Jelloge) (GPL-3.0), and has been heavily modified since March 2026.
+
 ## Disclaimer
 
 Not affiliated with, endorsed by, or connected to Valve Corporation. **Deadlock**, all hero names, images, and related assets are the property of **Valve Corporation**. Hero images displayed in Discord are sourced from the community-maintained [Deadlock API](https://deadlock-api.com) and remain the property of Valve. This project does not distribute or claim ownership of any Valve assets.
