@@ -20,8 +20,11 @@
   <meta name="twitter:description" content="Try Deadlock Rich Presence in your browser. Change the settings and watch your Discord status update live.">
   <meta name="twitter:image" content="https://heytariq.github.io/deadlock-rpc/assets/icon.png">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../assets/site.js"></script>
 
   <script type="application/ld+json">
   {
@@ -44,46 +47,32 @@
   </script>
 </head>
 <body>
-  <nav aria-label="Site navigation">
-    <div class="nav-inner">
-      <a href="../" class="nav-brand">
-        <img src="../assets/icon.png" alt="Deadlock RPC" width="28" height="28">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Site">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="" width="28" height="28">
         Deadlock RPC
       </a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="../">Home</a></li>
-          <li><a href="./" class="active">Demo</a></li>
-          <li><a href="../download/">Download</a></li>
-          <li><a href="../faq/">FAQ</a></li>
-          <li><a href="../setup-guide/">Setup Guide</a></li>
-        </ul>
-        <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-github" aria-label="View on GitHub">
-          <i class="bi bi-github" aria-hidden="true"></i>
-          <span class="nav-github-label">GitHub</span>
-        </a>
-        <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-mobile-menu">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
+      <ul class="nav-links"><li><a href="../demo/" aria-current="page">Demo</a></li><li><a href="../download/">Download</a></li><li><a href="../setup-guide/">Setup guide</a></li><li><a href="../faq/">FAQ</a></li></ul>
+      <a href="https://github.com/HeyTariq/deadlock-rpc" class="nav-icon" aria-label="Deadlock RPC on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="label">GitHub</span></a>
+      <button type="button" class="nav-icon nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../demo/" aria-current="page">Demo</a>
+        <a href="../download/">Download</a>
+        <a href="../setup-guide/">Setup guide</a>
+        <a href="../faq/">FAQ</a>
       </div>
-    </div>
-    <div class="nav-mobile-menu" id="nav-mobile-menu">
-      <a href="../">Home</a>
-      <a href="./" class="active">Demo</a>
-      <a href="../download/">Download</a>
-      <a href="../faq/">FAQ</a>
-      <a href="../setup-guide/">Setup Guide</a>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <main>
-    <div class="container">
-      <div class="page-hero">
-        <h1>Try Deadlock Rich Presence in your browser</h1>
-        <p>Change the settings and watch your Discord status update. Nothing to install, nothing to sign in to.</p>
-      </div>
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Try Deadlock Rich Presence in your browser</h1>
+      <p class="lede">Change the settings and watch the Discord card update. Nothing to install, nothing to sign in to.</p>
+    </div>
 
-      <section class="demo-sandbox">
+    <div class="wrap page-body">
         <div class="sandbox-grid">
 
           <div class="sandbox-controls">
@@ -158,9 +147,8 @@
           </div>
 
         </div>
-      </section>
 
-      <section>
+      <div class="demo-more">
         <details class="demo-details">
           <summary>Customize the text</summary>
           <p class="details-intro">
@@ -178,58 +166,33 @@
             <a href="../setup-guide/#configuration">Setup Guide</a> for the rest.
           </p>
           <div class="toml-wrap">
-            <button type="button" class="btn btn-secondary btn-copy" id="d-copy">Copy</button>
+            <button type="button" class="btn btn-secondary btn-small btn-copy" id="d-copy">Copy</button>
             <pre><code id="d-toml"></code></pre>
           </div>
         </details>
-      </section>
+      </div>
 
-      <section class="cta-section">
-        <h2>Like what you see?</h2>
-        <p>Free, open source, and it runs on Windows and Linux.</p>
-        <div class="btn-group">
-          <a href="../download/" class="btn btn-primary">Download Deadlock RPC</a>
-          <a href="../setup-guide/" class="btn btn-secondary">Setup Guide</a>
-        </div>
-      </section>
+      <p class="next">Happy with it? <a href="../download/">Download Deadlock RPC</a> and paste your <code>config.toml</code> next to the app.</p>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>Deadlock RPC, open source, <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 License</a></span>
-      <span class="footer-links">
-        <a href="https://github.com/HeyTariq/deadlock-rpc">GitHub</a>
-        <a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a>
-        <a href="./">Demo</a>
-        <a href="../faq/">FAQ</a>
-        <a href="../setup-guide/">Setup Guide</a>
-        <a href="../condebug/">-condebug</a>
-        <a href="../not-showing-on-discord/">Troubleshooting</a>
-      </span>
-    </div>
-    <div class="footer-inner footer-disclaimer">
-      Not affiliated with Valve Corporation. Deadlock and all hero assets are property of Valve Corporation.
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="../demo/">Demo</a></li>
+        <li><a href="../download/">Download</a></li>
+        <li><a href="../setup-guide/">Setup guide</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="../condebug/">What is -condebug</a></li>
+        <li><a href="../not-showing-on-discord/">Not showing on Discord</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc/releases">Releases</a></li>
+        <li><a href="https://github.com/HeyTariq/deadlock-rpc">Source code</a></li>
+      </ul>
+      <p>Deadlock RPC is free software under the <a href="https://github.com/HeyTariq/deadlock-rpc/blob/main/LICENSE">GPL-3.0 license</a>. Not affiliated with Valve Corporation. Deadlock and all hero art belong to Valve.</p>
     </div>
   </footer>
 
-  <script>
-  (function () {
-    var btn = document.querySelector('.nav-hamburger');
-    var menu = document.getElementById('nav-mobile-menu');
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }());
-  </script>
+
   <script src="../assets/demo.js"></script>
 </body>
 </html>
