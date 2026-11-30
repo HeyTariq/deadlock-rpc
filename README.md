@@ -193,8 +193,11 @@ cd deadlock-rpc
 cargo build --release
 ./target/release/deadlock-rpc
 ```
-
 To build without the self-updater, use `cargo build --release --no-default-features`. That build never checks GitHub for updates, the tray has no update items, and `auto_update` is ignored.
+
+## Credits
+
+This project began as a Rust port of [Deadlock-Rich-Presence](https://github.com/Jelloge/Deadlock-Rich-Presence) by [Jelloge](https://github.com/Jelloge) (GPL-3.0), and has been heavily modified since March 2026.
 
 ## Disclaimer
 
