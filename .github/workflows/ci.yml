@@ -32,3 +32,6 @@ jobs:
 
       - name: Clippy
         run: cargo clippy -- -D warnings
+
+      - name: Clippy (no self-update)
+        run: cargo clippy --no-default-features -- -D warnings
