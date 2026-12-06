@@ -304,9 +304,7 @@ fn apply_map(state: &mut GameState, map_name: &str) {
             | GamePhase::InMatch
             | GamePhase::PostMatch
     ) {
-        state.phase = GamePhase::InMatch;
-        state.prepare_match_hero_tracking();
-        state.hideout_loaded = false;
+        state.enter_match();
         // Handle the case where player_info arrived before map_created_physics.
         try_infer_mode(state);
     }

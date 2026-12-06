@@ -219,6 +219,17 @@ impl GameState {
         self.phase = GamePhase::InMatch;
     }
 
+    // Entering a match from a map load. Starts the clock as a fallback for logs with no
+    // GameInProgress line; MatchIntro then GameInProgress still restart it at the real start.
+    pub fn enter_match(&mut self) {
+        if self.match_started_at.is_none() {
+            self.match_started_at = Some(std::time::Instant::now());
+        }
+        self.phase = GamePhase::InMatch;
+        self.prepare_match_hero_tracking();
+        self.hideout_loaded = false;
+    }
+
     pub fn end_match(&mut self) {
         self.phase = GamePhase::PostMatch;
         self.match_started_at = None;
@@ -330,3 +341,53 @@ impl GameState {
 }
 
 
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn enter_match_starts_clock() {
+        let mut gs = GameState::new();
+        gs.enter_hideout();
+        assert!(gs.match_elapsed().is_none());
+        gs.enter_match();
+        assert!(gs.match_elapsed().is_some());
+    }
+
+    #[test]
+    fn repeated_enter_match_keeps_clock() {
+        let mut gs = GameState::new();
+        gs.enter_match();
+        let first = gs.match_started_at;
+        gs.enter_match();
+        assert_eq!(gs.match_started_at, first);
+    }
+
+    #[test]
+    fn end_match_clears_timer() {
+        let mut gs = GameState::new();
+        gs.enter_match();
+        gs.end_match();
+        assert!(gs.match_elapsed().is_none());
+        let cfg = crate::config::Config::default().presence.status;
+        let status = gs.presence_status(None, None, None, &cfg);
+        assert_eq!(status, cfg.post_match);
+    }
+
+    #[test]
+    fn intro_then_in_progress_starts_clock() {
+        let mut gs = GameState::new();
+        gs.enter_match_intro();
+        assert!(gs.match_elapsed().is_none());
+        gs.start_match();
+        assert!(gs.match_elapsed().is_some());
+    }
+
+    #[test]
+    fn formats_elapsed_as_clock() {
+        assert_eq!(format_match_elapsed(Duration::from_secs(7 * 60 + 42)), "07:42");
+        assert_eq!(format_match_elapsed(Duration::from_secs(3600 + 7 * 60 + 42)), "1:07:42");
+    }
+}
