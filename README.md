@@ -114,7 +114,7 @@ When a release renames or restructures config keys, the release includes a migra
 | Key | Default | Description |
 |-----|---------|-------------|
 | `presence.show_hero_image` | `true` | Show the hero image and name. |
-| `presence.show_match_timer` | `true` | Show how long the current match has been running. Shown as a clock, e.g. `07:42` (`1:07:42` past an hour). Added to the in-match status line, or placed with `{timer}` if `presence.status.in_match` uses that variable. |
+| `presence.show_match_timer` | `false` | Show how long the current match has been running. Shown as a clock, e.g. `07:42` (`1:07:42` past an hour). Added to the in-match status line, or placed with `{timer}` if `presence.status.in_match` uses that variable. |
 | `presence.show_statlocker_button` | `false` | Show a "View on Statlocker" button linking to your match history. Only visible to other Discord users, not yourself. |
 | `presence.hero_portrait_style` | `"normal"` | Hero portrait art style. Options: `"normal"`, `"gloat"` (celebration crop), `"critical"` (combat crop), `"icon"` (small hero icon), `"fullbody"` (Discord app asset named after the hero key, e.g. `hero_inferno`). |
 | `presence.details_with_hero` | `"Playing as {hero}"` | Top line during a match when a hero is known. |
@@ -153,9 +153,8 @@ When a release renames or restructures config keys, the release includes a migra
 ### Examples
 
 ```toml
-# Minimal presence: no hero name, no timer
+# Minimal presence: no hero name
 [presence]
-show_match_timer = false
 details_with_hero = "Playing Deadlock"
 
 # Custom in-match status

@@ -115,7 +115,7 @@ impl Default for PresenceConfig {
     fn default() -> Self {
         Self {
             show_hero_image: true,
-            show_match_timer: true,
+            show_match_timer: false,
             show_statlocker_button: false,
             hero_portrait_style: HeroPortraitStyle::Normal,
             details_with_hero: "Playing as {hero}".to_string(),
@@ -293,7 +293,7 @@ pub fn config_path() -> PathBuf {
 }
 
 // Increment this when a migration is added that fixes existing key values.
-const CURRENT_CONFIG_VERSION: i64 = 4;
+const CURRENT_CONFIG_VERSION: i64 = 5;
 
 // Recursively fills missing keys in `user` from `defaults`.
 // Returns true if any key was added.
@@ -505,6 +505,21 @@ fn apply_migrations(val: &mut toml::Value) -> bool {
         }
     }
 
+    // Migration v5: the match timer is now off by default.
+    if version < 5 {
+        if let Some(toml::Value::Table(presence)) = val.get_mut("presence") {
+            if presence.get("show_match_timer").and_then(|v| v.as_bool()) == Some(true) {
+                presence.insert("show_match_timer".to_string(), toml::Value::Boolean(false));
+                log::info!("[config] Migration v5: turned off show_match_timer (now off by default)");
+                changed = true;
+            }
+        }
+        if let Some(toml::Value::Table(general)) = val.get_mut("general") {
+            general.insert("config_version".to_string(), toml::Value::Integer(5));
+            changed = true;
+        }
+    }
+
     changed
 }
 
@@ -532,7 +547,7 @@ mod tests {
             ));
             assert_eq!(in_match(&val), "{mode}", "from {old:?}");
             assert!(val["presence"].get("details_without_hero").is_none());
-            assert_eq!(val["general"]["config_version"].as_integer(), Some(4));
+            assert_eq!(val["general"]["config_version"].as_integer(), Some(CURRENT_CONFIG_VERSION));
         }
     }
 
@@ -542,6 +557,13 @@ mod tests {
             "[general]\nconfig_version = 3\n[presence.status]\nin_match = \"Fighting: {mode}\"\n",
         );
         assert_eq!(in_match(&val), "Fighting: {mode}");
+    }
+
+    #[test]
+    fn v5_turns_off_match_timer() {
+        let val = migrate("[general]\nconfig_version = 4\n[presence]\nshow_match_timer = true\n");
+        assert_eq!(val["presence"]["show_match_timer"].as_bool(), Some(false));
+        assert_eq!(val["general"]["config_version"].as_integer(), Some(5));
     }
 
     #[test]
