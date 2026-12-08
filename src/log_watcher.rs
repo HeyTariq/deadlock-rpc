@@ -774,6 +774,8 @@ mod tests {
         replay(&mut gs, REMOTE_MATCH);
         assert_eq!(gs.phase, GamePhase::InMatch);
         assert_eq!(gs.match_mode, MatchMode::BotMatch);
+        // Remote matches log no ChangeGameState line, so the map load must start the clock.
+        assert!(gs.match_elapsed().is_some());
     }
 
     #[test]

@@ -21,9 +21,9 @@ impl MatchMode {
             MatchMode::Ranked => "Ranked Match",
             MatchMode::StreetBrawl => "Street Brawl",
             MatchMode::BotMatch => "Bot Match",
-            MatchMode::TrainingRange => "Training Range",
+            MatchMode::TrainingRange => "Sandbox Mode",
             MatchMode::HeroLabs => "Hero Labs",
-            MatchMode::Explore => "Explore NYC",
+            MatchMode::Explore => "Exploring NYC",
         }
     }
 
