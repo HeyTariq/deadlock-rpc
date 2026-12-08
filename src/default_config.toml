@@ -12,13 +12,13 @@ game_folder = ""
 # Set to true after the user declines the shortcut install prompt. Managed automatically.
 declined_shortcut = false
 # Managed automatically — do not edit.
-config_version = 4
+config_version = 5
 
 [presence]
 show_hero_image = true
 # Show how long the current match has been running, as a clock (e.g. "07:42"). Added to the
 # in-match status line, or placed with {timer} if presence.status.in_match uses that variable.
-show_match_timer = true
+show_match_timer = false
 # Show a Statlocker button when your Steam ID is detected in the game log.
 show_statlocker_button = false
 # Hero portrait style to display. Options: "normal", "gloat", "critical", "icon", "fullbody".
