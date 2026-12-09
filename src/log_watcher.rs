@@ -36,6 +36,7 @@ struct Patterns {
     // Match mode inference
     player_info: Regex,
     bot_init: Regex,
+    bot_match_start: Regex,
     
     // Party tracking
     hideout_lobby_state: Regex,
@@ -62,6 +63,7 @@ impl Patterns {
             client_hero_vmdl: Regex::new(r"VMDL Camera Pose Success!.*models/heroes(?:_wip|_staging)?/(\w+)/").unwrap(),
             player_info: Regex::new(r"\[Client\] Players:\s+(\d+)\s+\(\d+ bots\)\s+/\s+\d+ humans").unwrap(),
             bot_init: Regex::new(r"Initializing bot for player slot \d+:\s+k_ECitadelBotDifficulty_\w+").unwrap(),
+            bot_match_start: Regex::new(r"CCitadel_PlayController::StartBotMatch").unwrap(),
             hideout_lobby_state: Regex::new(r"\[Hideout\] Hideout Lobby Connection State:\s+(\w+)\s+\((-?\d+)\)").unwrap(),
             party_event: Regex::new(r"CMsgGCToClientPartyEvent:\s+\{\s*party_id:\s+(\d+)\s+event:\s+(k_e\w+)\s+initiator_account_id:\s+(\d+)\s*\}").unwrap(),
             local_account_id: Regex::new(r"\[U:1:(\d+)\]").unwrap(),
@@ -291,6 +293,11 @@ fn apply_map(state: &mut GameState, map_name: &str) {
     match map_lower.as_str() {
         "new_player_basics" => state.match_mode = MatchMode::TrainingRange,
         "street_test" | "street_test_bridge" => state.match_mode = MatchMode::Standard,
+        // Explore NYC hosts dl_midtown locally; real matches always connect to a remote server.
+        "dl_midtown" if state.local_server => state.match_mode = MatchMode::Explore,
+        // Bot matches run remotely and log no bots client-side, so rely on the flag set
+        // when the client started one.
+        "dl_midtown" if state.bot_match_pending => state.match_mode = MatchMode::BotMatch,
         _ => {}
     }
 
@@ -420,6 +427,7 @@ enum Event {
     PrecachingHeroes(u32),
     PlayerInfo(u32),
     BotInit,
+    BotMatchRequested,
 }
 
 // Pure pattern match: returns the first exclusive event found in `line`, or `None`.
@@ -492,6 +500,10 @@ fn parse_event(line: &str, p: &Patterns) -> Option<Event> {
     if p.bot_init.is_match(line) {
         return Some(Event::BotInit);
     }
+    // Only logged as a slow-job warning, so a bot match can start without it.
+    if p.bot_match_start.is_match(line) {
+        return Some(Event::BotMatchRequested);
+    }
     None
 }
 
@@ -514,6 +526,7 @@ fn apply_event(event: Event, state: &mut GameState, is_hideout_map: bool) {
         }
         Event::StopMatchmaking => {
             debug!("[dbg] matched StopMatchmaking, phase={:?}", state.phase);
+            state.bot_match_pending = false;
             if state.phase == GamePhase::InQueue {
                 state.leave_queue();
             }
@@ -541,6 +554,7 @@ fn apply_event(event: Event, state: &mut GameState, is_hideout_map: bool) {
             let is_real = !addr.contains("loopback");
             debug!("[dbg] matched server_connect: addr={addr:?} is_real={is_real}");
             if is_real {
+                state.local_server = addr.starts_with("127.0.0.1");
                 state.prepare_match_hero_tracking();
                 if matches!(
                     state.phase,
@@ -649,6 +663,10 @@ fn apply_event(event: Event, state: &mut GameState, is_hideout_map: bool) {
                 state.match_mode = MatchMode::BotMatch;
             }
         }
+        Event::BotMatchRequested => {
+            debug!("[dbg] matched bot_match_start, phase={:?}", state.phase);
+            state.bot_match_pending = true;
+        }
     }
 }
 
@@ -678,5 +696,130 @@ fn process_line(line: &str, state: &mut GameState, p: &Patterns) {
 
     if let Some(event) = parse_event(line, p) {
         apply_event(event, state, is_hideout_map);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Lines taken from a real console.log session, minus the timestamp prefix.
+    const HIDEOUT: &[&str] = &[
+        "[Client] CL:  Connected to '127.0.0.1:27015'",
+        "[Client] Map: \"dl_hideout\"",
+        "[Client] Players: 1 (0 bots) / 31 humans",
+        "[HostStateManager] Host activate: Loading (dl_hideout)",
+        "[Client] Created physics for dl_hideout",
+    ];
+
+    const REMOTE_MATCH: &[&str] = &[
+        "[GCClient] Send msg 9010 (k_EMsgClientToGCStartMatchmaking), 257 bytes",
+        "Lobby 102202411321393878 for Match 151046972 created",
+        "[Client] Disconnecting from server: NETWORK_DISCONNECT_LOOPDEACTIVATE",
+        "[Client] CL:  Connected to '=[A:1:831046672:52895]'",
+        "[Client] Map: \"start\"",
+        "[Client] Players: 1 (0 bots) / 31 humans",
+        "[HostStateManager] Host activate: Remote Connect (=[A:1:831046672:52895])",
+        "OnGameStateChanged: MatchIntro (4)",
+        "[Client] Created physics for dl_midtown",
+    ];
+
+    const LEAVE_MATCH: &[&str] = &[
+        "[Client] Disconnecting from server: NETWORK_DISCONNECT_DISCONNECT_BY_USER",
+        "[HostStateManager] Host activate: Idle (levelload)",
+        "[Client] CL:  Connected to 'loopback:1'",
+        "[Client] Map: \"<empty>\"",
+    ];
+
+    const BOT_MATCH_START: &str =
+        "Job CCitadel_PlayController::StartBotMatch has spent >3.000ms without yielding: 10.908ms";
+
+    fn replay(state: &mut GameState, lines: &[&str]) {
+        let p = Patterns::new();
+        for line in lines {
+            process_line(&format!("12/08 18:09:23 {line}"), state, &p);
+        }
+    }
+
+    fn in_hideout() -> GameState {
+        let mut gs = GameState::new();
+        gs.enter_main_menu();
+        replay(&mut gs, HIDEOUT);
+        assert_eq!(gs.phase, GamePhase::Hideout);
+        gs
+    }
+
+    #[test]
+    fn explore_nyc_on_local_server() {
+        let mut gs = in_hideout();
+        replay(&mut gs, &[
+            "Loading map \"dl_midtown\"",
+            "[Client] Disconnecting from server: NETWORK_DISCONNECT_LOOPDEACTIVATE",
+            "[Client] CL:  Connected to '127.0.0.1:27015'",
+            "[Client] Map: \"dl_midtown\"",
+            "[Client] Players: 1 (0 bots) / 31 humans",
+            "[Server] Created physics for dl_midtown",
+            "[HostStateManager] Host activate: Loading (dl_midtown)",
+            "ChangeGameState: GameInProgress (7)",
+            "[Client] Created physics for dl_midtown",
+        ]);
+        assert_eq!(gs.phase, GamePhase::InMatch);
+        assert_eq!(gs.match_mode, MatchMode::Explore);
+    }
+
+    #[test]
+    fn remote_bot_match_after_start_bot_match() {
+        let mut gs = in_hideout();
+        replay(&mut gs, &[BOT_MATCH_START]);
+        replay(&mut gs, REMOTE_MATCH);
+        assert_eq!(gs.phase, GamePhase::InMatch);
+        assert_eq!(gs.match_mode, MatchMode::BotMatch);
+        // Remote matches log no ChangeGameState line, so the map load must start the clock.
+        assert!(gs.match_elapsed().is_some());
+    }
+
+    #[test]
+    fn remote_match_without_marker_stays_unknown() {
+        let mut gs = in_hideout();
+        replay(&mut gs, REMOTE_MATCH);
+        assert_eq!(gs.phase, GamePhase::InMatch);
+        assert_eq!(gs.match_mode, MatchMode::Unknown);
+    }
+
+    #[test]
+    fn bot_match_flag_cleared_on_return_to_hideout() {
+        let mut gs = in_hideout();
+        replay(&mut gs, &[BOT_MATCH_START]);
+        replay(&mut gs, REMOTE_MATCH);
+        replay(&mut gs, LEAVE_MATCH);
+        replay(&mut gs, HIDEOUT);
+        replay(&mut gs, REMOTE_MATCH);
+        assert_eq!(gs.match_mode, MatchMode::Unknown);
+    }
+
+    #[test]
+    fn bot_match_flag_cleared_on_stop_matchmaking() {
+        let mut gs = in_hideout();
+        replay(&mut gs, &[
+            BOT_MATCH_START,
+            "[GCClient] Send msg 9010 (k_EMsgClientToGCStartMatchmaking), 257 bytes",
+            "[GCClient] Send msg 9012 (k_EMsgClientToGCStopMatchmaking), 19 bytes",
+        ]);
+        replay(&mut gs, REMOTE_MATCH);
+        assert_eq!(gs.match_mode, MatchMode::Unknown);
+    }
+
+    #[test]
+    fn training_range_unchanged() {
+        let mut gs = in_hideout();
+        replay(&mut gs, &[
+            "Loading map \"new_player_basics\"",
+            "[Client] CL:  Connected to '127.0.0.1:27015'",
+            "[Client] Map: \"new_player_basics\"",
+            "Initializing bot for player slot 2: k_ECitadelBotDifficulty_Easy",
+            "[Client] Created physics for new_player_basics",
+        ]);
+        assert_eq!(gs.phase, GamePhase::InMatch);
+        assert_eq!(gs.match_mode, MatchMode::TrainingRange);
     }
 }

@@ -10,6 +10,7 @@ pub enum MatchMode {
     BotMatch,
     TrainingRange,
     HeroLabs,
+    Explore,
 }
 
 impl MatchMode {
@@ -20,8 +21,9 @@ impl MatchMode {
             MatchMode::Ranked => "Ranked Match",
             MatchMode::StreetBrawl => "Street Brawl",
             MatchMode::BotMatch => "Bot Match",
-            MatchMode::TrainingRange => "Training Range",
+            MatchMode::TrainingRange => "Sandbox Mode",
             MatchMode::HeroLabs => "Hero Labs",
+            MatchMode::Explore => "Exploring NYC",
         }
     }
 
@@ -95,6 +97,10 @@ pub struct GameState {
     // Members the hideout headcount proves exist but that no party event ever named.
     pub(crate) party_unknown_members: u8,
     pub(crate) pending_player_count: u32,
+    // Whether the current server runs on this machine (127.0.0.1) rather than remotely.
+    pub(crate) local_server: bool,
+    // Set when the client starts a bot match, which then queues like any other match.
+    pub(crate) bot_match_pending: bool,
 }
 
 impl GameState {
@@ -113,6 +119,8 @@ impl GameState {
             party_members: HashSet::new(),
             party_unknown_members: 0,
             pending_player_count: 0,
+            local_server: false,
+            bot_match_pending: false,
         }
     }
 
@@ -126,6 +134,7 @@ impl GameState {
         self.hero_key = None;
         self.hero_window_open = true;
         self.hideout_loaded = false;
+        self.bot_match_pending = false;
     }
 
     pub(crate) fn clear_party(&mut self) {
